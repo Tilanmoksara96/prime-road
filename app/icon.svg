@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="40" fill="#0B0D10" />
+  <g transform="translate(0, 35)">
+    <!-- Right-Half Car Silhouette -->
+    <g stroke="#FFFFFF" stroke-opacity="0.78" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M72 16H118C136 16 144 21 154 41" stroke-width="5" />
+      <path d="M101 24H122C132 24 138 28 145 43H103" stroke-width="4.5" />
+      <path d="M154 41L168 38C173 37 176 41 174 46C172 50 165 50 158 49" stroke-width="4.5" />
+      <path d="M155 49C168 57 175 72 175 94V109C175 114 171 117 164 117H147C141 117 138 114 138 109V103" stroke-width="5" />
+      <path d="M148 53L131 64" stroke-width="4.5" />
+      <path d="M167 66C157 65 144 68 134 75C139 81 151 82 161 77C166 75 168 70 167 66Z" stroke-width="4.5" />
+      <path d="M95 73H125L120 85C116 88 106 89 96 88" stroke-width="4.5" />
+      <path d="M84 96H112C122 96 127 104 136 105C148 106 160 100 171 95" stroke-width="4.5" />
+    </g>
+    <!-- Bold PR Monogram -->
+    <g stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 70L45 22H78C92 22 97 30 93 41C89 51 77 56 62 56H42" />
+      <path d="M47 44L53 31H73C79 31 82 34 80 39C78 43 73 44 66 44H47Z" stroke-width="5" />
+      <path d="M18 114L33 77C39 64 49 58 67 58C82 58 88 64 85 73C82 81 74 85 65 86L93 114H71L50 91C43 91 38 96 34 105L30 114H18Z" />
+    </g>
+  </g>
+</svg>
