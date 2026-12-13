@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0B0D10;
+    --bg-surface: #18181B;
+    --text-muted: #9CA3AF;
+    --accent-red: #DC2626;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: #FFFFFF;
+    overflow-x: hidden;
+    @apply font-sans antialiased selection:bg-[#DC2626] selection:text-[#FFFFFF];
+  }
+
+  select {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@layer utilities {
+  /* Main Page & Inventory #0B0D10 Asphalt-Matte Base with 48px #18181B Precision Telemetry Grid */
+  .bg-telemetry-grid {
+    background-color: #0B0D10;
+    background-image:
+      linear-gradient(to right, #18181B 1px, transparent 1px),
+      linear-gradient(to bottom, #18181B 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Subtle #9CA3AF Hairline Section Divider */
+  .hairline-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(11, 13, 16, 0) 0%,
+      rgba(156, 163, 175, 0.22) 25%,
+      rgba(220, 38, 38, 0.35) 50%,
+      rgba(156, 163, 175, 0.22) 75%,
+      rgba(11, 13, 16, 0) 100%
+    );
+  }
+}
+
+/* Native dialog styling with backdrop & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(11, 13, 16, 0.85);
+  backdrop-filter: blur(6px);
+}
