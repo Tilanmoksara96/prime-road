@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
   HeroAutomotiveBackdrop,
   SectionAutomotiveCornerAccents,
 } from "@/components/AutomotiveBackgroundAccents";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import ScrollReveal from "@/components/ScrollReveal";
 import {
   SiToyota,
   SiSuzuki,
@@ -228,6 +229,14 @@ export default function HomePage() {
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [hoveredBrand, setHoveredBrand] = useState<string | null>(null);
 
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroBgY = useTransform(heroScrollProgress, [0, 1], [0, -32]);
+  const heroCarY = useTransform(heroScrollProgress, [0, 1], [0, 44]);
+
   // Sync Brand change across Hero Car, Hero Search Box, and Showroom Inventory
   const handleSelectBrand = (brand: string) => {
     setSelectedBrand(brand);
@@ -330,9 +339,16 @@ export default function HomePage() {
       {/* HERO SECTION WITH SRI LANKAN BRAND CAR SWITCHER & LKR QUICK SEARCH */}
       <section
         id="hero-search"
+        ref={heroRef}
         className="relative overflow-hidden bg-[#0B0D10] pt-10 pb-14 lg:pt-16 lg:pb-16"
       >
-        <HeroAutomotiveBackdrop />
+        <motion.div
+          style={{ y: heroBgY }}
+          aria-hidden="true"
+          className="pointer-events-none"
+        >
+          <HeroAutomotiveBackdrop />
+        </motion.div>
 
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 relative z-20">
           {/* Resolution-Adaptive 12-Column Hero Split */}
@@ -498,7 +514,10 @@ export default function HomePage() {
             </motion.div>
 
             {/* RIGHT COLUMN (6 cols on lg+): Model Badge stacked ABOVE right-flush Car Cutout (w-[92%] ml-auto on mobile/tablet, lg:w-[48vw] xl:w-[45vw] max-w-[850px] on desktop) */}
-            <div className="lg:col-span-6 flex flex-col items-end gap-4 relative z-10 -mr-4 sm:-mr-6 lg:-mr-12 2xl:-mr-[calc((100vw-1440px)/2+3rem)]">
+            <motion.div
+              style={{ y: heroCarY }}
+              className="lg:col-span-6 flex flex-col items-end gap-4 relative z-10 -mr-4 sm:-mr-6 lg:-mr-12 2xl:-mr-[calc((100vw-1440px)/2+3rem)]"
+            >
               {/* Flagship Model Badge Pill positioned cleanly above the car */}
               <div className="mr-4 sm:mr-6 lg:mr-12 2xl:mr-[calc((100vw-1440px)/2+3rem)] bg-[#18181B]/90 backdrop-blur-md border border-[#9CA3AF]/25 rounded-xl px-4 py-2.5 shadow-2xl text-right max-w-sm">
                 <div className="inline-flex items-center gap-2 text-[10px] font-logo uppercase tracking-wider text-[#DC2626]">
@@ -599,7 +618,7 @@ export default function HomePage() {
                   className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0B0D10] to-transparent pointer-events-none z-30"
                 />
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* INTERACTIVE SRI LANKAN BRAND LOGOS STRIP ('BRANDS WE HAVE') */}
@@ -678,7 +697,8 @@ export default function HomePage() {
         <SectionAutomotiveCornerAccents />
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-14">
           {/* Dynamic Michroma Section Header + 'Show All Brands' Button when filtered */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#9CA3AF]/20">
+          <ScrollReveal>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#9CA3AF]/20">
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="font-logo text-[clamp(1.2rem,2.2vw,1.75rem)] leading-tight text-[#FFFFFF] uppercase tracking-wide">
@@ -745,7 +765,8 @@ export default function HomePage() {
                 </select>
               </div>
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
 
           {/* Main 2-Column Layout: Live Filter Sidebar + Vehicle Cards Grid */}
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -941,25 +962,27 @@ export default function HomePage() {
               </div>
 
               {/* Trade-in promo card inside sidebar */}
-              <div
-                id="about"
-                className="p-4 rounded-xl bg-[#0B0D10] border border-[#9CA3AF]/20 text-[#FFFFFF] space-y-2.5"
-              >
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626]">
-                  <BadgeDollarSign className="w-4 h-4" />
-                  Exchange / Trade-In Your Vehicle
-                </div>
-                <p className="text-xs text-[#9CA3AF] leading-relaxed">
-                  Upgrade your registered Alto Works, Wagon R, Hilux, or Vezel with an
-                  instant LKR trade-in valuation and same-day leasing approval.
-                </p>
-                <Link
-                  href="/sell-trade"
-                  className="block w-full text-center py-2.5 rounded-lg bg-[#DC2626] hover:bg-[#DC2626]/90 text-[#FFFFFF] font-bold text-xs transition-colors"
+              <ScrollReveal delay={0.1}>
+                <div
+                  id="about"
+                  className="p-4 rounded-xl bg-[#0B0D10] border border-[#9CA3AF]/20 text-[#FFFFFF] space-y-2.5"
                 >
-                  Get LKR Trade-In Valuation →
-                </Link>
-              </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626]">
+                    <BadgeDollarSign className="w-4 h-4" />
+                    Exchange / Trade-In Your Vehicle
+                  </div>
+                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
+                    Upgrade your registered Alto Works, Wagon R, Hilux, or Vezel with an
+                    instant LKR trade-in valuation and same-day leasing approval.
+                  </p>
+                  <Link
+                    href="/sell-trade"
+                    className="block w-full text-center py-2.5 rounded-lg bg-[#DC2626] hover:bg-[#DC2626]/90 text-[#FFFFFF] font-bold text-xs transition-colors"
+                  >
+                    Get LKR Trade-In Valuation →
+                  </Link>
+                </div>
+              </ScrollReveal>
             </aside>
 
             {/* VEHICLE INVENTORY CARDS GRID WITH FRAMER MOTION LAYOUT & ANIMATEPRESENCE */}
@@ -1001,8 +1024,8 @@ export default function HomePage() {
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6"
                   >
                     <AnimatePresence mode="popLayout">
-                      {filteredAndSortedCars.map((car) => (
-                        <CarCard key={car.id} car={car} />
+                      {filteredAndSortedCars.map((car, index) => (
+                        <CarCard key={car.id} car={car} index={index} />
                       ))}
                     </AnimatePresence>
                   </motion.div>
@@ -1016,7 +1039,7 @@ export default function HomePage() {
   );
 }
 
-function CarCard({ car }: { car: Car }) {
+function CarCard({ car, index }: { car: Car; index: number }) {
   // Sri Lankan 5-year (60-month) lease estimate with 30% down payment at 14% p.a.
   const leasePrincipal = car.price * 0.7;
   const monthlyRate = 0.14 / 12;
@@ -1031,20 +1054,23 @@ function CarCard({ car }: { car: Car }) {
   const whatsappUrl = `https://wa.me/94763037470?text=${whatsappText}`;
 
   return (
-    <motion.article
+    <motion.div
       layout
-      initial={{ opacity: 0, y: 24, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
-      whileHover={{ y: -6 }}
-      transition={{
-        layout: { duration: 0.45, ease: AUTO_EASE },
-        duration: 0.35,
-        ease: AUTO_EASE,
-      }}
-      className="group bg-[#18181B] rounded-2xl border border-[#9CA3AF]/20 overflow-hidden shadow-md hover:shadow-2xl hover:border-[#DC2626] transition-colors flex flex-col"
+      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
+      transition={{ layout: { duration: 0.4, ease: AUTO_EASE } }}
+      className="h-full"
     >
-      {/* Image Header with scale-105 image zoom on hover */}
+      <ScrollReveal
+        delay={Math.min((index % 4) * 0.06, 0.24)}
+        className="h-full"
+      >
+        <motion.article
+          data-cursor="car"
+          whileHover={{ y: -6 }}
+          transition={{ duration: 0.3, ease: AUTO_EASE }}
+          className="group h-full bg-[#18181B] rounded-2xl border border-[#9CA3AF]/20 overflow-hidden shadow-md hover:shadow-2xl hover:border-[#DC2626] transition-colors flex flex-col"
+        >
+      {/* Image Header with scale-[1.04] image zoom on hover */}
       <Link
         href={`/cars/${car.id}`}
         className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B0D10] block"
@@ -1052,7 +1078,7 @@ function CarCard({ car }: { car: Car }) {
         <img
           src={car.images[0]}
           alt={`${car.year} ${car.make} ${car.model} ${car.trim}`}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-transparent to-transparent" />
@@ -1190,6 +1216,8 @@ function CarCard({ car }: { car: Car }) {
           </div>
         </div>
       </div>
-    </motion.article>
+        </motion.article>
+      </ScrollReveal>
+    </motion.div>
   );
 }

@@ -26,6 +26,8 @@ export default function CustomCursor() {
   });
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const finePointerQuery = window.matchMedia("(pointer: fine)");
     const updatePointerCapability = () => {
       setIsEnabled(finePointerQuery.matches);

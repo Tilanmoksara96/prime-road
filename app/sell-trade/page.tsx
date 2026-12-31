@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   HeroAutomotiveBackdrop,
   SectionAutomotiveCornerAccents,
@@ -214,12 +215,18 @@ export default function SellTradePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT 7 COLUMNS: Valuation Submission Form OR Official Certificate */}
           <div className="lg:col-span-7">
-            {submitted ? (
-              <div
-                role="status"
-                aria-live="polite"
-                className="bg-[#18181B] rounded-2xl border-2 border-[#DC2626] p-6 sm:p-8 shadow-2xl space-y-6"
-              >
+            <AnimatePresence mode="wait">
+              {submitted ? (
+                <motion.div
+                  key="trade-in-certificate"
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                  role="status"
+                  aria-live="polite"
+                  className="bg-[#18181B] rounded-2xl border-2 border-[#DC2626] p-6 sm:p-8 shadow-2xl space-y-6"
+                >
                 <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-6">
                   <div className="flex items-center gap-3.5">
                     <div className="w-14 h-14 rounded-2xl bg-[#DC2626]/20 text-[#DC2626] flex items-center justify-center shrink-0">
@@ -314,9 +321,14 @@ export default function SellTradePage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             ) : (
-              <form
+              <motion.form
+                key="trade-in-form"
+                initial={{ opacity: 0, scale: 0.98, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
                 method="post"
                 onSubmit={handleSubmit}
                 aria-labelledby="valuation-form-heading"
@@ -757,8 +769,9 @@ export default function SellTradePage() {
                     ? "Generating LKR Valuation Certificate..."
                     : "Lock In My Official LKR Valuation Offer"}
                 </button>
-              </form>
+              </motion.form>
             )}
+            </AnimatePresence>
           </div>
 
           {/* RIGHT 5 COLUMNS: Real-Time Sri Lankan LKR Market Valuation Preview Card */}

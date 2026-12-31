@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useId, useMemo } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Car,
   cars,
@@ -67,6 +68,7 @@ export default function VehicleDetailClient({ car }: { car: Car }) {
   // Native <dialog> Test Drive Modal ref & state
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();
+  const [isTestDriveOpen, setIsTestDriveOpen] = useState(false);
   const [testDriveSubmitted, setTestDriveSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingDetails, setBookingDetails] = useState({
@@ -104,10 +106,12 @@ export default function VehicleDetailClient({ car }: { car: Car }) {
   const openTestDriveModal = () => {
     setTestDriveSubmitted(false);
     setIsSubmitting(false);
+    setIsTestDriveOpen(true);
     dialogRef.current?.showModal();
   };
 
   const closeTestDriveModal = () => {
+    setIsTestDriveOpen(false);
     dialogRef.current?.close();
   };
 
@@ -875,11 +879,21 @@ export default function VehicleDetailClient({ car }: { car: Car }) {
       <dialog
         ref={dialogRef}
         aria-labelledby={dialogTitleId}
+        onClose={() => setIsTestDriveOpen(false)}
         suppressHydrationWarning
         {...({ closedby: "any" } as React.DialogHTMLAttributes<HTMLDialogElement>)}
         className="w-full max-w-lg rounded-2xl bg-[#18181B] text-white p-0 shadow-2xl border border-zinc-700 m-auto"
       >
-        <div className="p-6 sm:p-7">
+        <AnimatePresence>
+          {isTestDriveOpen && (
+            <motion.div
+              key="test-drive-modal-content"
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              className="p-6 sm:p-7"
+            >
           {/* Modal Header */}
           <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-800">
             <div>
@@ -1177,7 +1191,9 @@ export default function VehicleDetailClient({ car }: { car: Car }) {
               </div>
             </form>
           )}
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </dialog>
     </div>
   );
