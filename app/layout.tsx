@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CustomCursor from "@/components/CustomCursor";
 
 const michroma = localFont({
   src: "./fonts/michroma.woff2",
@@ -46,6 +47,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-[#0B0D10] text-zinc-100 font-sans overflow-x-hidden"
       >
+        <CustomCursor />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

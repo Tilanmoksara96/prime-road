@@ -30,6 +30,16 @@
   }
 }
 
+@media (pointer: fine) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
 @layer utilities {
   /* Main Page & Inventory #0B0D10 Asphalt-Matte Base with 48px #18181B Precision Telemetry Grid */
   .bg-telemetry-grid {
